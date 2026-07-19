@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامان - سیستەمی ژمێریاری سامان</title>
+
+    <!-- Meta tags for SEO -->
+    <meta name="description"
+        content="سیستەمی ژمێریاری تەدبیر - بەڕێوەبردنی پارە، کڕین، فرۆشتن، قازانج، خەرجی و هەموو کاروبارەکانت لە یەک شوێندا. سیستەمێکی نایاب بۆ بەڕێوەبردنی کۆمپانیا و بازاڕەکان.">
+    <meta name="keywords" content="ژمێریاری, سیستەمی ژمێریاری, کۆگا, فرۆشتن, قازانج و خەرجی, تەدبیر, سامان, کوردستان">
+    <meta name="author" content="سامان">
+    <meta property="og:title" content="سامان - سیستەمی ژمێریاری سامان">
+    <meta property="og:description"
+        content="بەڕێوەبردنی پارە، کڕین، فرۆشتن، قازانج، خەرجی و هەموو کاروبارەکانت لە یەک شوێندا بە زمانی کوردی.">
+    <meta property="og:image" content="images/hero-dashboard.png">
+    <meta property="og:url" content="https://kitn.net">
+
+    <!-- FontAwesome & CSS Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+    <!-- 1. Preloading Screen Overlay -->
+    <div class="preloader" id="pagePreloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- 2. Header & Sticky Navigation -->
+    <header class="header" id="mainHeader">
+        <div class="container">
+            <div class="nav-wrapper">
+
+                <!-- Logo -->
+                <a href="#home" class="logo" id="logoBrand">
+                    <div class="logo-icon">
+                        <img src="images/logo-icon.png" alt="سامان" class="logo-icon-img" decoding="async">
+                    </div>
+                    <span data-i18n="nav.brand">سامان</span>
+                </a>
+
+                <!-- Navigation Menu -->
+                <nav class="nav-menu" id="navDrawer">
+                    <a href="#home" class="nav-link active" id="linkHome" data-i18n="nav.home"
+                        data-i18n="footer.l.home">سەرەتا</a>
+                    <a href="#features" class="nav-link" id="linkFeatures" data-i18n="nav.features"
+                        data-i18n="footer.l.feat">تایبەتمەندییەکان</a>
+                    <a href="#why-us" class="nav-link" id="linkWhyUs" data-i18n="nav.why" data-i18n="footer.l.why">بۆ
+                        کێیە</a>
+                    <a href="#mobile-app" class="nav-link" id="linkMobile" data-i18n="nav.mobile">ئەپڵیکەیشن</a>
+                    <a href="#testimonialsSec" class="nav-link" id="linkTestimonials" data-i18n="nav.testimonials">ڕای بەکارهێنەران</a>
+                    <a href="#contact" class="nav-link" id="linkContact" data-i18n="nav.contact">پەیوەندی</a>
+                </nav>
+
+                <!-- Theme Toggle & CTA Actions -->
+                <div class="nav-actions">
+                    <button class="btn btn-secondary" id="lang-toggle-btn"
+                        style="padding: 8px 12px; margin-left: 10px; font-weight: bold; border-radius: 8px;">EN</button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            width="20" height="20" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4.5" />
+                            <line x1="12" y1="1.5" x2="12" y2="4.5" />
+                            <line x1="12" y1="19.5" x2="12" y2="22.5" />
+                            <line x1="4.6" y1="4.6" x2="6.7" y2="6.7" />
+                            <line x1="17.3" y1="17.3" x2="19.4" y2="19.4" />
+                            <line x1="1.5" y1="12" x2="4.5" y2="12" />
+                            <line x1="19.5" y1="12" x2="22.5" y2="12" />
+                            <line x1="4.6" y1="19.4" x2="6.7" y2="17.3" />
+                            <line x1="17.3" y1="6.7" x2="19.4" y2="4.6" />
+                        </svg>
+                    </button>
+                    <a href="#contact" class="btn btn-primary" id="btnHeaderCta" data-i18n="nav.start">پەیوەندی</a>
+
+                    <!-- Hamburger Menu for Mobile -->
+                    <button class="hamburger" id="mobileMenuBtn" aria-label="Open Mobile Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-shapes">
+            <div class="hero-shape-1"></div>
+            <div class="hero-shape-2"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-grid">
+
+                <!-- Hero Left Content -->
+                <div class="hero-content reveal fade-up">
+                    <h1 class="hero-title" data-i18n="hero.title">سیستەمی ژمێریاری <span>سامان</span></h1>
+                    <p class="hero-desc" data-i18n="hero.desc">بەڕێوەبردنی پارە، کڕین، فرۆشتن، قازانج، خەرجی و هەموو
+                        کاروبارەکانت لە یەک شوێندا. لەگەڵ تەدبیر بزنسەکەت ببە بە ئاستێکی جیهانی.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-orange" id="btnHeroStart"
+                            data-i18n="hero.btn.start">پەیوەندی</a>
+                        <a href="#preview" class="btn btn-secondary" id="btnHeroDemo" data-i18n="hero.btn.demo">داگرتنی
+                            دیمۆ <i class="fa-solid fa-download" style="font-size: 0.85rem;"></i></a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Side Illustration & Floating Widgets -->
+                <div class="hero-visual reveal scale-in delay-200">
+                    <div class="hero-image-wrapper">
+                        <img src="images/hero-image.jpg" alt="Saman Accounting System Illustration"
+                            id="imgHeroDashboard">
+                    </div>
+
+                    <!-- Floating Widget 1 -->
+                    <div class="floating-widget glass-card widget-balance float-element" id="widgetBalance">
+                        <div class="widget-stat">
+                            <div class="widget-icon blue">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div class="widget-info">
+                                <span data-i18n="hero.widget.balance">کۆی گشتی باڵانس</span>
+                                <strong data-i18n="hero.widget.balance.val">$٢٤,٥٨٠.٠٠</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Widget 2 -->
+                    <div class="floating-widget glass-card widget-sales float-element-delayed" id="widgetSales">
+                        <div class="widget-stat">
+                            <div class="widget-icon orange">
+                                <i class="fa-solid fa-circle-dollar-to-slot"></i>
+                            </div>
+                            <div class="widget-info">
+                                <span data-i18n="hero.widget.sales">فرۆشتنی ئەم مانگە</span>
+                                <strong data-i18n="hero.widget.sales.val">$٨,٤٥٠.٠٠</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Advertising Slideshow Section -->
+    <section class="section preview-section" id="preview">
+        <div class="container">
+
+            <div class="section-header reveal fade-up">
+                <h2 class="section-title" data-i18n="prev.title">ڕووکاری کارکردن</h2>
+                <p class="section-subtitle" data-i18n="prev.subtitle">ڕووکارێکی سادە و چاوڕاکێش بە دیزاینی هاوچەرخ</p>
+            </div>
+
+            <div class="preview-container reveal scale-in">
+                <div class="preview-carousel" id="previewCarousel">
+                    <div class="preview-carousel-track" id="previewCarouselTrack">
+                        <figure class="preview-carousel-slide">
+                            <img src="WhatsApp Image 2026-07-07 at 9.33.43 AM.jpeg" alt="Saman promotional poster showing a man using a laptop with a dashboard">
+                        </figure>
+                        <figure class="preview-carousel-slide">
+                            <img src="WhatsApp Image 2026-07-07 at 9.33.43 AM (1).jpeg" alt="Saman promotional poster with two dashboard screens for sales and inventory">
+                        </figure>
+                        <figure class="preview-carousel-slide">
+                            <img src="WhatsApp Image 2026-07-07 at 9.33.43 AM (2).jpeg" alt="Saman promotional poster showing mobile payment and finance screens">
+                        </figure>
+                        <figure class="preview-carousel-slide">
+                            <img src="WhatsApp Image 2026-07-07 at 9.33.44 AM.jpeg" alt="Saman promotional poster with a laptop dashboard and performance analytics">
+                        </figure>
+                    </div>
+                    <div class="preview-carousel-dots" id="previewCarouselDots"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Features Section -->
+    <section class="section features" id="features">
+        <div class="container">
+
+            <div class="section-header reveal fade-up">
+                <h2 class="section-title" data-i18n="nav.features">تایبەتمەندییەکان</h2>
+                <p class="section-subtitle" data-i18n="features.subtitle">کۆنتڕۆڵی تەواوی بزنسەکەت لە یەک شوێندا بکە بە
+                    سادەترین شێواز</p>
+            </div>
+
+            <div class="features-grid">
+
+                <!-- Feature 1: ژمێریاری -->
+                <div class="feature-card reveal fade-up delay-100" id="featAccounting">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.acc.title">📊 ژمێریاری</h3>
+                    <p class="feature-desc" data-i18n="feat.acc.desc">تۆمارکردنی هەموو مامەڵە داراییەکان و ڕێکخستنی
+                        شیکارییەکان بە شێوازێکی خۆکار و بێ کێشە.</p>
+                </div>
+
+                <!-- Feature 2: کۆگا -->
+                <div class="feature-card reveal fade-up delay-200" id="featInventory">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.inv.title">📦 کۆگا</h3>
+                    <p class="feature-desc" data-i18n="feat.inv.desc">کۆنترۆڵکردنی بڕی کاڵاکان، بەدواداچوونی چوون و
+                        هاتن، و ئاگادارکردنەوەی خۆکار بۆ کاڵا کەمبووەکان.</p>
+                </div>
+
+                <!-- Feature 3: فرۆشتن -->
+                <div class="feature-card reveal fade-up delay-300" id="featSales">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.sales.title">🧾 فرۆشتن</h3>
+                    <p class="feature-desc" data-i18n="feat.sales.desc">دەرکردنی پسوولەی فەرمی کوردی، فرۆشتنی خێرا، و
+                        بەڕێوەبردنی حیسابی قیستەکانی کڕیاران.</p>
+                </div>
+
+                <!-- Feature 4: کڕین -->
+                <div class="feature-card reveal fade-up delay-400" id="featPurchases">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.pur.title">🛒 کڕین</h3>
+                    <p class="feature-desc" data-i18n="feat.pur.desc">تۆمارکردنی فاکتەری کڕینی کاڵاکان لە دابینکەران و
+                        چاودێریکردنی تێچووی نێوخۆیی بزنسەکەت.</p>
+                </div>
+
+                <!-- Feature 5: کڕیار -->
+                <div class="feature-card reveal fade-up delay-500" id="featCustomers">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.cust.title">👥 کڕیار</h3>
+                    <p class="feature-desc" data-i18n="feat.cust.desc">ڕێکخستنی زانیارییەکان و ناونیشانی کڕیاران، مێژووی
+                        سەردان و ئاستی قەرزەکانیان.</p>
+                </div>
+
+                <!-- Feature 6: دابینکەر -->
+                <div class="feature-card reveal fade-up delay-600" id="featSuppliers">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.supp.title">🏢 دابینکەر</h3>
+                    <p class="feature-desc" data-i18n="feat.supp.desc">بەڕێوەبردنی پەیوەندی و حیساباتی دابینکەرانی کاڵا
+                        و کۆمپانیاکانی هێنانی کاڵاکان.</p>
+                </div>
+
+                <!-- Feature 7: قازانج و خەرجی -->
+                <div class="feature-card reveal fade-up delay-700" id="featProfits">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.prof.title">💰 قازانج و خەرجی</h3>
+                    <p class="feature-desc" data-i18n="feat.prof.desc">شیکردنەوەی خەرجییە گشتییەکان، حیسابکردنی قازانجی
+                        گشتی و قازانجی پاک بە وردبینییەکی تەواوەوە.</p>
+                </div>
+
+                <!-- Feature 8: ڕاپۆرت -->
+                <div class="feature-card reveal fade-up delay-800" id="featReports">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="feat.rep.title">📈 ڕاپۆرت</h3>
+                    <p class="feature-desc" data-i18n="feat.rep.desc">دروستکردنی ڕاپۆرتی دارایی بە شێوازی گراف و خشتەی
+                        شیکاری پێشکەوتوو بۆ پێشکەشکردن.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Why Us Section -->
+    <section class="section why-us" id="why-us">
+        <div class="container">
+
+            <div class="section-header reveal fade-up">
+                <h2 class="section-title" data-i18n="nav.why">بۆ کێیە</h2>
+                <p class="section-subtitle" data-i18n="why.subtitle">بۆ کۆمپانیاکانی وەک ئێوە دروستکراوە. جا ئایا
+                    دامەزرێنەرێکی تاکی یان تیمێکی گەشەکردوو بیت، سامان لەگەڵ پێداویستییە تایبەتەکانتدا دەگونجێت.</p>
+            </div>
+
+            <div class="why-grid">
+
+                <!-- Card 1: Small Business -->
+                <div class="why-card reveal scale-in delay-100" id="whySmallBiz">
+                    <div class="why-illus">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="why.card1.title">بزنسە بچووکەکان</h3>
+                    <p data-i18n="why.card1.desc">ڕێکخستنی سەرەتایی داهات و خەرجی بەبێ ئاڵۆزی.</p>
+                </div>
+
+                <!-- Card 2: Supermarket -->
+                <div class="why-card reveal scale-in delay-200" id="whySupermarket">
+                    <div class="why-illus">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="why.card2.title">سووپەرمارکێتەکان</h3>
+                    <p data-i18n="why.card2.desc">بەستنەوە بە سیستەمی فرۆشتنی خێرا (POS) و بارکۆد.</p>
+                </div>
+
+                <!-- Card 3: Company -->
+                <div class="why-card reveal scale-in delay-300" id="whyCompany">
+                    <div class="why-illus">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2" />
+                            <line x1="7" y1="2" x2="7" y2="22" />
+                            <line x1="17" y1="2" x2="17" y2="22" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="why.card3.title">کۆمپانیا گەورەکان</h3>
+                    <p data-i18n="why.card3.desc">ڕێکخستنی چەندین لقی جیاواز و کارمەندان بە وردی.</p>
+                </div>
+
+                <!-- Card 4: Store -->
+                <div class="why-card reveal scale-in delay-400" id="whyStore">
+                    <div class="why-illus">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="why.card4.title">فرۆشگا و بازاڕەکان</h3>
+                    <p data-i18n="why.card4.desc">بەڕێوەبردنی حیسابی کڕیاران و پسوولەی قیستەکان.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 7. Mobile App Section -->
+    <section class="section mobile-section" id="mobile-app">
+        <div class="container">
+
+            <div class="section-header reveal fade-up">
+                <h2 class="section-title" data-i18n="mob.section.title">ئەپڵیکەیشنی مۆبایل</h2>
+                <p class="section-subtitle" data-i18n="mob.section.subtitle">بزنسەکەت لە گەڵت بە — لە هەموو کات و
+                    شوێنێکدا</p>
+            </div>
+
+            <div class="mobile-grid">
+
+                <!-- Text Description -->
+                <div class="mobile-content reveal fade-up">
+
+                    <span class="mob-badge" data-i18n="mob.badge">📱 ئەپڵیکەیشنی سامان</span>
+                    <h2 class="mobile-title" data-i18n="mob.title">تەدبیری مۆبایل لەگەڵتە لە هەموو شوێنێک</h2>
+                    <p class="mobile-desc" data-i18n="mob.desc">لە ڕێگەی ئەپڵیکەیشنی تایبەتی مۆبایلەوە دەتوانیت لە هەر
+                        کات و شوێنێکدا سەرپەرشتی کاروباری بزنسەکەت بکەیت.</p>
+
+                    <!-- App Download Stats -->
+                    <div class="mob-stats">
+                        <div class="mob-stat-item">
+                            <strong data-i18n="mob.stat1.val">+٥٠٠٠</strong>
+                            <span data-i18n="mob.stat1.label">داگرتن</span>
+                        </div>
+                        <div class="mob-stat-divider"></div>
+                        <div class="mob-stat-item">
+                            <strong data-i18n="mob.stat2.val">٤.٩ ⭐</strong>
+                            <span data-i18n="mob.stat2.label">هەڵسەنگاندن</span>
+                        </div>
+                        <div class="mob-stat-divider"></div>
+                        <div class="mob-stat-item">
+                            <strong data-i18n="mob.stat3.val">iOS & Android</strong>
+                            <span data-i18n="mob.stat3.label">پشتگیری</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature list -->
+                    <div class="app-features">
+
+                        <div class="app-feature-item">
+                            <div class="app-feature-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div class="app-feature-text">
+                                <h4 data-i18n="mob.feat1.title">هاوکاتکردنی خێرا</h4>
+                                <p data-i18n="mob.feat1.desc">داتاکان لە نێوان کۆمپیوتەر و مۆبایلەکەتدا لە چەند
+                                    چرکەیەکدا نوێ دەبنەوە.</p>
+                            </div>
+                        </div>
+
+                        <div class="app-feature-item">
+                            <div class="app-feature-icon">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <div class="app-feature-text">
+                                <h4 data-i18n="mob.feat2.title">پاراستنی بەرز</h4>
+                                <p data-i18n="mob.feat2.desc">پۆشینی تەواو بۆ داتاکانت بە سیستەمی کریپتۆگرافی پێشکەوتوو.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="app-feature-item">
+                            <div class="app-feature-icon">
+                                <i class="fa-solid fa-bell"></i>
+                            </div>
+                            <div class="app-feature-text">
+                                <h4 data-i18n="mob.feat3.title">ئاگادارکردنەوەی ناوەخت</h4>
+                                <p data-i18n="mob.feat3.desc">نامەی ئاگادارکەرەوەت بۆ دێت لەگەڵ هەموو کڕین، فرۆشتن یان
+                                    کەمبوونەوەی کاڵاکاندا.</p>
+                            </div>
+                        </div>
+
+                        <div class="app-feature-item">
+                            <div class="app-feature-icon">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </div>
+                            <div class="app-feature-text">
+                                <h4 data-i18n="mob.feat4.title">ڕاپۆرتی خێرا</h4>
+                                <p data-i18n="mob.feat4.desc">بینینی گرافی فرۆشتن و قازانج بە تەنها یەک کلیک لە
+                                    مۆبایلەکەتەوە.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- App Store Buttons -->
+                    <div class="app-store-buttons">
+                        <a href="#contact" class="store-btn store-ios" id="btnAppStore">
+                            <i class="fa-brands fa-apple"></i>
+                            <div>
+                                <span data-i18n="mob.store.available">بەردەستە لەسەر</span>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#contact" class="store-btn store-android" id="btnPlayStore">
+                            <i class="fa-brands fa-google-play"></i>
+                            <div>
+                                <span data-i18n="mob.store.get">وەرگرە لە</span>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Testimonials Section -->
+
+    <section class="section testimonials" id="testimonialsSec">
+        <div class="container">
+
+            <div class="section-header reveal fade-up">
+                <h2 class="section-title" data-i18n="testi.title">ڕای بەکارهێنەران</h2>
+                <p class="section-subtitle" data-i18n="testi.subtitle">چی دەڵێن دەربارەی کارکردن لەگەڵ سیستەمی سامان</p>
+            </div>
+
+            <div class="slider-container reveal scale-in">
+                <div class="slider-wrapper" id="testimonialsWrapper">
+
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide">
+                        <div class="stars-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text" data-i18n="testi.s1.text">"باشترین سیستەم کە تا ئێستا بۆ بەڕێوەبردنی
+                            سۆپەرمارکێتەکەم بەکارم هێنابێت. خێرایی لە کارکردن و ڕاپۆرتی ڕۆژانەی قازانج و خەرجی زۆر
+                            نایابە و کاتێکی زۆری بۆ گەڕاندوومەتەوە."</p>
+                        <div class="user-profile">
+                            <div class="user-avatar"
+                                style="background: linear-gradient(135deg, #3148F5, #FF8A00); width:48px; height:48px; border-radius:50%;">
+                            </div>
+                            <div class="user-details">
+                                <h4 data-i18n="testi.s1.name">کاروان سەعید</h4>
+                                <p data-i18n="testi.s1.role">خاوەن سۆپەرمارکێتی کاروان</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <div class="stars-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text" data-i18n="testi.s2.text">"تەدبیر یارمەتی کۆمپانیاکەمانی دا لە
+                            ڕێکخستنی ٣ کۆگای جیاوازدا لە لقی جیاواز. ئێستا لە هەر شوێنێک بین تەنها لە ڕێگەی مۆبایلەکەوە
+                            ئاگاداری ڕێژەی کاڵاکانمانین."</p>
+                        <div class="user-profile">
+                            <div class="user-avatar"
+                                style="background: linear-gradient(135deg, #FF8A00, #1F2FA5); width:48px; height:48px; border-radius:50%;">
+                            </div>
+                            <div class="user-details">
+                                <h4 data-i18n="testi.s2.name">پەیمان عومەر</h4>
+                                <p data-i18n="testi.s2.role">بەڕێوەبەری کۆگای ئاراس</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                        <div class="stars-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text" data-i18n="testi.s3.text">"پشتگیری تەکنیکی زۆر خێرا و کارامەیە،
+                            هەروەها ڕووکاری سیستەمەکە زۆر سادە و ڕوونە، کارمەندەکانمان لە چەند خولەکێکدا فێری بوون بەبێ
+                            ئەزموونی ژمێریاری."</p>
+                        <div class="user-profile">
+                            <div class="user-avatar"
+                                style="background: linear-gradient(135deg, #1F2FA5, #3148F5); width:48px; height:48px; border-radius:50%;">
+                            </div>
+                            <div class="user-details">
+                                <h4 data-i18n="testi.s3.name">دیار ئەحمەد</h4>
+                                <p data-i18n="testi.s3.role">خاوەن کۆمپانیای لۆکەیشن</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 (Duplicate for wrap loop) -->
+                    <div class="testimonial-slide">
+                        <div class="stars-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text" data-i18n="testi.s4.text">"زۆر سوپاس بۆ تەواوی تیمی تەدبیر بۆ
+                            دروستکردنی ئەم بەرهەمە ناوازەیە. کارئاسانییەکی زۆری بۆ ڕێکخستنی بودجە و ڕاپۆرتەکانی
+                            ساڵانەمان کردووە."</p>
+                        <div class="user-profile">
+                            <div class="user-avatar"
+                                style="background: linear-gradient(135deg, #FF8A00, #3148F5); width:48px; height:48px; border-radius:50%;">
+                            </div>
+                            <div class="user-details">
+                                <h4 data-i18n="testi.s4.name">هێمن عەلی</h4>
+                                <p data-i18n="testi.s4.role">بەڕێوەبەری دارایی گرووپی ئاسۆ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Carousel Dots Indicator -->
+                <div class="slider-dots" id="carouselDots"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 11. FAQ Accordion Section -->
+    <section class="section faq-section" id="faq">
+        <div class="container">
+
+            <div class="section-header reveal fade-up">
+                <h2 class="section-title" data-i18n="faq.title">پرسیارە باوەکان</h2>
+                <p class="section-subtitle" data-i18n="faq.subtitle">وەڵامی گرنگترین پرسیارەکان دەربارەی سیستەمی تەدبیر
+                </p>
+            </div>
+
+            <div class="faq-container reveal fade-up">
+
+                <!-- FAQ Item 1 -->
+                <div class="faq-item" id="faqItem1">
+                    <button class="faq-header" id="faqHeader1">
+                        <span data-i18n="faq.q1">چۆن دەتوانم دەستپێبکەم لە سیستەمەکەدا؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-body" id="faqBody1">
+                        <div class="faq-content">
+                            <span data-i18n="faq.a1">دەتوانیت بە سادەیی لە ڕێگەی فۆرمی پەیوەندی یان ژمارە مۆبایلی
+                                فەرمیمانەوە پەیوەندیمان پێوە بکەیت. تیمەکەمان سەردانت دەکەن بۆ دامەزراندن و ڕاهێنانی
+                                فەرمی لەسەر چۆنییەتی بەکارهێنان.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item" id="faqItem2">
+                    <button class="faq-header" id="faqHeader2">
+                        <span data-i18n="faq.q2">ئایا سیستەمەکە پێویستی بە ئینتەرنێت هەیە؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-body" id="faqBody2">
+                        <div class="faq-content">
+                            <span data-i18n="faq.a2">نەخێر، سیستەمی تەدبیر دەتوانێت بە شێوازی لۆکاڵ (بێ ئینتەرنێت) کار
+                                بکات بۆ ئەوەی کارەکانت نەوەستن. ئەگەر ویستت داتاکان لەسەر کلاود پاشەکەوت ببن، ئەوا
+                                بەیەکەوەبەستنی ئینتەرنێت پێویست دەبێت.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item" id="faqItem3">
+                    <button class="faq-header" id="faqHeader3">
+                        <span data-i18n="faq.q3">ئایا داتا کۆنەکانم لە دەست دەچن ئەگەر بگوازمەوە؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-body" id="faqBody3">
+                        <div class="faq-content">
+                            <span data-i18n="faq.a3">نەخێر، تیمی ئەندازیاری ئێمە هاوکاریت دەکەن لە گواستنەوەی تەواوی
+                                زانیارییەکانی کۆگاکەت و حیساباتی کڕیارانت لە سیستەمە کۆنەکەت یان خشتەکانی ئێکسڵەوە بۆ
+                                ناو تەدبیر بە سەلامەتی.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+
+            <div class="section-header reveal fade-up">
+                <h2 class="section-title" data-i18n="nav.contact">پەیوەندی</h2>
+                <p class="section-subtitle" data-i18n="contact.subtitle">لەگەڵمان بن بۆ وەڵامدانەوەی هەر پرسیار و
+                    داواکارییەک لەلایەن ئێوەوە</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-container reveal fade-up" id="contactFormArea">
+                    <form class="contact-form" id="contactForm" novalidate>
+
+                        <div class="form-group">
+                            <label for="formName" class="form-label" data-i18n="contact.form.name">ناوی تەواو</label>
+                            <input type="text" id="formName" class="form-input"
+                                data-i18n-placeholder="contact.form.name.ph" placeholder="ناوی خۆت بنووسە">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formEmail" class="form-label" data-i18n="contact.form.email">ناونیشانی پۆستی
+                                ئەلکترۆنی</label>
+                            <input type="email" id="formEmail" class="form-input"
+                                data-i18n-placeholder="contact.form.email.ph" placeholder="example@domain.com">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMessage" class="form-label" data-i18n="contact.form.msg">کورتەیەک لە
+                                نامەکەت</label>
+                            <textarea id="formMessage" class="form-input" data-i18n-placeholder="contact.form.msg.ph"
+                                placeholder="چۆن دەتوانین یارمەتیت بدەین؟"></textarea>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" id="btnSubmitForm"><span
+                                data-i18n="contact.form.submit">نامە بنێرە <i class="fa-solid fa-paper-plane"
+                                    style="margin-right: 6px; font-size: 0.85rem;"></i></span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. Footer Section -->
+    <footer class="footer" id="mainFooter">
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- Brand Info -->
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo">
+                        <div class="logo-icon">
+                            <img src="images/logo-icon.png" alt="سامان" class="logo-icon-img" decoding="async">
+                        </div>
+                        <span>سامان</span>
+                    </a>
+                    <p class="footer-desc" data-i18n="footer.desc">تەدبیر سیستەمێکی ژمێریاری کوردی هاوچەرخە بۆ
+                        بەڕێوەبردنی سادە و پێشکەوتووی کاروبارە داراییەکانت.</p>
+                    <div class="footer-socials">
+                        <a href="https://facebook.com/kitn.net" class="social-link" target="_blank"
+                            aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/kitnnet" class="social-link" target="_blank"
+                            aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://telegram.me/kitnnet" class="social-link" target="_blank"
+                            aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://kitn.net" class="footer-link" target="_blank"
+                            data-i18n="footer.l.kitn">ماڵپەڕی KITN</a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-contact" id="contactInfoArea">
+                    <h3 class="footer-title" data-i18n="nav.contact">پەیوەندی</h3>
+
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="footer-contact-details">
+                            <h4 data-i18n="contact.email">پۆستی ئەلکترۆنی</h4>
+                            <a href="mailto:kitn.krd@gmail.com">kitn.krd@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="footer-contact-details">
+                            <h4 data-i18n="contact.phone">ژمارەی پەیوەندی</h4>
+                            <a href="tel:07505541515">1515 554 0750</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div class="footer-contact-details">
+                            <h4 data-i18n="contact.web">ماڵپەڕی فەرمی</h4>
+                            <a href="https://kitn.net" target="_blank" rel="noopener">kitn.net</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer.copy">&copy; ٢٠٢٦ تەدبیر. هەموو مافەکان پارێزراون بۆ تۆڕی تەکنەلۆژیای زانیاری
+                    کوردی.</p>
+                <p data-i18n="footer.dev">پەرەپێدراوە بە خۆشەویستییەوە بۆ بەکارهێنەری کورد</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 14. Action Assist Components -->
+    <button class="back-to-top" id="btnBackToTop" aria-label="Back To Top"><i
+            class="fa-solid fa-chevron-up"></i></button>
+
+    <!-- Success Modal Dialog Popup -->
+    <div class="form-success-modal" id="formSuccessModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="modal-title" data-i18n="modal.title">نامەکەت نێردرا!</h3>
+            <p class="modal-text" data-i18n="modal.desc">سوپاس بۆ پەیوەندیکردنت بە تەدبیرەوە. لە ماوەیەکی زۆر خێرا دا
+                تیمەکەمان وەڵامت دەدەنەوە.</p>
+            <button class="btn btn-primary" id="closeModal" style="width: 120px;" data-i18n="modal.btn">باشە</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+
+</html>

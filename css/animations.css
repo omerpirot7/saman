@@ -1,0 +1,123 @@
+/*
+ * سیستەمی ژمێریاری سامان - تەدبیر
+ * Animation Classes & Keyframes (animations.css)
+ * Description: Interactive scroll reveal classes, floating assets, and transition effects.
+ */
+
+/* Scroll Reveal Initial States */
+.reveal {
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.fade-up {
+    transform: translateY(40px);
+}
+
+.reveal.scale-in {
+    transform: scale(0.9);
+}
+
+.reveal.slide-left {
+    transform: translateX(-50px);
+}
+
+.reveal.slide-right {
+    transform: translateX(50px);
+}
+
+/* Scroll Reveal Active States */
+.reveal.visible {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Delayed reveals for staggered lists (e.g. features grid) */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-600 { transition-delay: 600ms; }
+.delay-700 { transition-delay: 700ms; }
+.delay-800 { transition-delay: 800ms; }
+
+/* Micro-animations */
+
+/* Smooth floating animations for cards and visual widgets */
+.float-element {
+    animation: floatAnimation 6s ease-in-out infinite;
+}
+
+.float-element-delayed {
+    animation: floatAnimationDelayed 6s ease-in-out infinite;
+}
+
+@keyframes floatAnimation {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes floatAnimationDelayed {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(12px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Glassmorphism card pulse glow */
+.glass-glow {
+    position: relative;
+}
+
+.glass-glow::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(49, 72, 245, 0.15) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.8;
+    transition: opacity var(--transition-normal);
+}
+
+.glass-glow:hover::after {
+    opacity: 1;
+}
+
+/* Pulse indicator animation for online statuses */
+.pulse-indicator {
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* Button ripple hover transition */
+.btn:active {
+    transform: scale(0.96);
+}
