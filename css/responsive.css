@@ -163,7 +163,7 @@
     }
 
     .logo-icon {
-        --logo-size: 22px;
+        --logo-size: 34px;
     }
 
     .nav-actions {
@@ -203,13 +203,13 @@
     }
 
     .floating-widget {
-        padding: 12px 14px;
-        transform: scale(0.9);
+        padding: 8px 10px;
+        transform: scale(0.88);
         transform-origin: center;
     }
 
     .widget-info strong {
-        font-size: 0.95rem;
+        font-size: 0.8rem;
     }
 
     .preview-container {
@@ -347,7 +347,7 @@
     }
 
     .logo-icon {
-        --logo-size: 20px;
+        --logo-size: 32px;
     }
 
     .hero-title {
@@ -452,6 +452,15 @@
         margin-inline-start: auto;
     }
 
+    .hero-image-wrapper.hero-image-animate {
+        --fold-size: 22px;
+        max-width: 240px;
+    }
+
+    .hero-image-wrapper.hero-image-animate img {
+        max-width: 220px;
+    }
+
     .floating-widget {
         transform: scale(0.92);
         transform-origin: center;
@@ -462,27 +471,16 @@
     }
 
     .preview-carousel-track {
-        aspect-ratio: auto;
+        aspect-ratio: 4 / 5;
     }
 
     .preview-carousel-slide {
         background: #ffffff;
-        position: relative;
-        display: none;
-        opacity: 1;
-        pointer-events: none;
         border-radius: 28px;
     }
 
-    .preview-carousel-slide.active {
-        display: block;
-        pointer-events: auto;
-    }
-
     .preview-carousel-slide img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
+        object-fit: cover;
         object-position: center center;
     }
 }

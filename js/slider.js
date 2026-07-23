@@ -158,19 +158,77 @@ document.addEventListener("DOMContentLoaded", () => {
     if (slides.length === 0) return;
 
     let currentIndex = 0;
+    let isAnimating = false;
     let autoPlayInterval = null;
     const autoPlayDelay = 4000;
+    const transitionMs = 650;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const goToSlide = (index) => {
-        currentIndex = (index + slides.length) % slides.length;
-        slides.forEach((slide, slideIndex) => {
-            slide.classList.toggle("active", slideIndex === currentIndex);
-        });
+    const clearMotionClasses = (slide) => {
+        slide.classList.remove(
+            "is-leaving-next",
+            "is-leaving-prev",
+            "is-enter-next",
+            "is-enter-prev"
+        );
+    };
 
+    const updateDots = () => {
         const dots = previewDots.querySelectorAll(".preview-carousel-dot");
         dots.forEach((dot, slideIndex) => {
             dot.classList.toggle("active", slideIndex === currentIndex);
         });
+    };
+
+    const goToSlide = (index, options = {}) => {
+        const { instant = false } = options;
+        const nextIndex = (index + slides.length) % slides.length;
+        if (nextIndex === currentIndex && !instant) return;
+        if (isAnimating && !instant) return;
+
+        const prevIndex = currentIndex;
+        const length = slides.length;
+        const forwardSteps = (nextIndex - prevIndex + length) % length;
+        const backwardSteps = (prevIndex - nextIndex + length) % length;
+        const goingNext = forwardSteps <= backwardSteps;
+        const leaveClass = goingNext ? "is-leaving-next" : "is-leaving-prev";
+        const enterClass = goingNext ? "is-enter-next" : "is-enter-prev";
+
+        if (instant || motionQuery.matches || prevIndex === nextIndex) {
+            slides.forEach((slide, slideIndex) => {
+                clearMotionClasses(slide);
+                slide.classList.toggle("active", slideIndex === nextIndex);
+            });
+            currentIndex = nextIndex;
+            updateDots();
+            return;
+        }
+
+        isAnimating = true;
+        const currentSlide = slides[prevIndex];
+        const nextSlide = slides[nextIndex];
+
+        clearMotionClasses(currentSlide);
+        clearMotionClasses(nextSlide);
+
+        nextSlide.classList.add(enterClass);
+        // Force reflow so the enter offset applies before animating in
+        void nextSlide.offsetWidth;
+
+        currentSlide.classList.remove("active");
+        currentSlide.classList.add(leaveClass);
+
+        nextSlide.classList.add("active");
+        nextSlide.classList.remove(enterClass);
+
+        currentIndex = nextIndex;
+        updateDots();
+
+        window.setTimeout(() => {
+            clearMotionClasses(currentSlide);
+            clearMotionClasses(nextSlide);
+            isAnimating = false;
+        }, transitionMs);
     };
 
     const buildDots = () => {
@@ -206,11 +264,10 @@ document.addEventListener("DOMContentLoaded", () => {
         startAutoplay();
     };
 
-    window.addEventListener("resize", () => {
-        goToSlide(currentIndex);
-    });
+    previewCarousel.addEventListener("mouseenter", stopAutoplay);
+    previewCarousel.addEventListener("mouseleave", startAutoplay);
 
     buildDots();
-    goToSlide(0);
+    goToSlide(0, { instant: true });
     startAutoplay();
 });
